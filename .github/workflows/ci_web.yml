@@ -1,18 +1,12 @@
 name: C/C++ CI
 
-on:
-  push:
-    branches:
-      - v6_web_develop
-  pull_request:
-    branches:
-      - v6_web_develop
-
+on: push
 jobs:
   Web:
 
-    runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[ci skip]')"
+    runs-on: puzl-ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message,
+      '[ci skip]')"
 
     steps:
       - uses: actions/checkout@v3
